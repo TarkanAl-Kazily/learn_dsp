@@ -3,17 +3,23 @@ BUILD_DIR := build
 
 APP_NAME := OscillatorConsoleAppExample
 
-.PHONY: clean all cmake
+.PHONY: all clean cmake ninja compile_commands
 
-all: cmake
+all: ninja compile_commands
 
 ${BUILD_DIR}:
 	mkdir -p ${BUILD_DIR}
 
 cmake: ${BUILD_DIR}
-	cmake -B ${BUILD_DIR}/ -G Ninja
+	cmake -B ${BUILD_DIR}/ -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=y
+
+ninja: cmake
 	ninja -C ${BUILD_DIR}/
 	cp ${BUILD_DIR}/${APP_NAME}_artefacts/${APP_NAME} ${BUILD_DIR}
 
+compile_commands: cmake
+	cp ${BUILD_DIR}/compile_commands.json .
+
 clean:
 	rm -rf ${BUILD_DIR}
+	rm compile_commands.json

@@ -41,7 +41,7 @@ juce_add_console_app(OscillatorConsoleAppExample
 # JuceHeader is to include all the JUCE module headers for a particular target; if you're happy to
 # include module headers directly, you probably don't need to call this.
 
-# juce_generate_juce_header(ConsoleAppExample)
+juce_generate_juce_header(OscillatorConsoleAppExample)
 
 # `target_sources` adds source files to a target. We pass the target that needs the sources as the
 # first argument, then a visibility parameter for the sources which should normally be PRIVATE.
@@ -50,7 +50,7 @@ juce_add_console_app(OscillatorConsoleAppExample
 
 target_sources(OscillatorConsoleAppExample
     PRIVATE
-        main.cpp)
+    main.cpp)
 
 # `target_compile_definitions` adds some preprocessor definitions to our target. In a Projucer
 # project, these might be passed in the 'Preprocessor Definitions' field. JUCE modules also make use
@@ -61,9 +61,9 @@ target_sources(OscillatorConsoleAppExample
 
 target_compile_definitions(OscillatorConsoleAppExample
     PRIVATE
-        # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
-        JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_console_app` call
-        JUCE_USE_CURL=0)    # If you remove this, add `NEEDS_CURL TRUE` to the `juce_add_console_app` call
+    # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
+    JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_console_app` call
+    JUCE_USE_CURL=0)    # If you remove this, add `NEEDS_CURL TRUE` to the `juce_add_console_app` call
 
 # If the target needs extra binary assets, they can be added here. The first argument is the name of
 # a new static library target that will include all the binary resources. There is an optional
@@ -81,8 +81,11 @@ target_compile_definitions(OscillatorConsoleAppExample
 
 target_link_libraries(OscillatorConsoleAppExample
     PRIVATE
-        # ConsoleAppData            # If you'd created a binary data target, you'd link to it here
-        juce::juce_core
+    # ConsoleAppData            # If you'd created a binary data target, you'd link to it here
+    juce::juce_core
+    juce::juce_audio_basics
+    juce::juce_audio_devices
     PUBLIC
-        juce::juce_recommended_config_flags
-        juce::juce_recommended_warning_flags)
+    juce::juce_recommended_config_flags
+    juce::juce_recommended_lto_flags
+    juce::juce_recommended_warning_flags)
