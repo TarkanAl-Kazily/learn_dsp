@@ -3,7 +3,7 @@
 #include <cstdlib>
 
 //==============================================================================
-MainComponent::MainComponent()
+MainComponent::MainComponent() : levelSlider(), levelLabel()
 {
     // Make sure you set the size of the component after
     // you add any child components.
@@ -21,6 +21,13 @@ MainComponent::MainComponent()
         // Specify the number of input and output channels that we want to open
         setAudioChannels (2, 2);
     }
+
+    levelSlider.setRange (0.0, 0.25);
+    levelSlider.setTextBoxStyle (juce::Slider::TextBoxRight, false, 100, 20);
+    levelLabel.setText ("Noise Level", juce::dontSendNotification);
+
+    addAndMakeVisible (levelSlider);
+    addAndMakeVisible (levelLabel);
 }
 
 MainComponent::~MainComponent()
@@ -44,6 +51,7 @@ void MainComponent::prepareToPlay (int samplesPerBlockExpected, double sampleRat
 void MainComponent::getNextAudioBlock (const juce::AudioSourceChannelInfo& bufferToFill)
 {
     // Your audio-processing code goes here!
+    auto level = 2.0f * (float) levelSlider.getValue() / static_cast <float> (RAND_MAX);
 
     // For more details, see the help for AudioProcessor::getNextAudioBlock()
 
@@ -51,7 +59,7 @@ void MainComponent::getNextAudioBlock (const juce::AudioSourceChannelInfo& buffe
     for (int chan = 0; chan < buf->getNumChannels(); chan++) {
         auto ptr = buf->getWritePointer(chan);
         for (int i = 0; i < buf->getNumSamples(); i++) {
-            *ptr = static_cast <float> (rand()) / static_cast <float> (RAND_MAX);
+            *ptr = (level * static_cast <float> (rand())) - 1.0f;
             ptr++;
         }
     }
@@ -79,4 +87,6 @@ void MainComponent::resized()
     // This is called when the MainContentComponent is resized.
     // If you add any child components, this is where you should
     // update their positions.
+    levelLabel.setBounds (10, 10, 90, 20);
+    levelSlider.setBounds (100, 10, getWidth() - 110, 20);
 }

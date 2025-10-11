@@ -3,7 +3,9 @@ BUILD_DIR := build
 
 APP_NAME := OscillatorConsoleAppExample
 
-.PHONY: all clean cmake ninja compile_commands
+CLANG_TIDY_PARAMETERS_FILE := clang_tidy_params
+
+.PHONY: all clean cmake ninja compile_commands tidy
 
 all: ninja compile_commands
 
@@ -23,3 +25,6 @@ compile_commands: cmake
 clean:
 	rm -rf ${BUILD_DIR}
 	rm compile_commands.json
+
+tidy: compile_commands
+	run-clang-tidy -p ${BUILD_DIR} -fix *.cpp *.h
