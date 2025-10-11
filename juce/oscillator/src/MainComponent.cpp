@@ -48,7 +48,7 @@ void MainComponent::prepareToPlay(int samplesPerBlockExpected, double sampleRate
 
 void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill) {
     // Your audio-processing code goes here!
-    auto level = 2.0f * (float)levelSlider.getValue() / static_cast<float>(RAND_MAX);
+    auto level = 2.0f * static_cast<float>(levelSlider.getValue()) / static_cast<float>(RAND_MAX);
 
     // For more details, see the help for AudioProcessor::getNextAudioBlock()
 

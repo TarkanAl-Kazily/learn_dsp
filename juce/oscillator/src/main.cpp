@@ -8,17 +8,19 @@
 
 #include <JuceHeader.h>
 
+#include <memory>
+
 #include "MainComponent.h"
 
 //==============================================================================
 class example_projucer_audio_projectApplication : public juce::JUCEApplication {
    public:
     //==============================================================================
-    example_projucer_audio_projectApplication() {}
+    example_projucer_audio_projectApplication() = default;
 
-    const juce::String getApplicationName() override { return ProjectInfo::projectName; }
-    const juce::String getApplicationVersion() override { return ProjectInfo::versionString; }
-    bool moreThanOneInstanceAllowed() override { return true; }
+    auto getApplicationName() -> const juce::String override { return ProjectInfo::projectName; }
+    auto getApplicationVersion() -> const juce::String override { return ProjectInfo::versionString; }
+    auto moreThanOneInstanceAllowed() -> bool override { return true; }
 
     //==============================================================================
     void initialise(const juce::String& commandLine) override {
@@ -26,7 +28,7 @@ class example_projucer_audio_projectApplication : public juce::JUCEApplication {
         // This method is where you should put your application's initialisation
         // code..
 
-        mainWindow.reset(new MainWindow(getApplicationName()));
+        mainWindow = std::make_unique<MainWindow>(getApplicationName());
     }
 
     void shutdown() override {
@@ -57,7 +59,7 @@ class example_projucer_audio_projectApplication : public juce::JUCEApplication {
     */
     class MainWindow : public juce::DocumentWindow {
        public:
-        MainWindow(juce::String name)
+        explicit MainWindow(const juce::String& name)
             : DocumentWindow(name,
                              juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(
                                  juce::ResizableWindow::backgroundColourId),

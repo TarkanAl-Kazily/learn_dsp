@@ -50,13 +50,13 @@ juce_generate_juce_header(OscillatorConsoleAppExample)
 
 target_sources(OscillatorConsoleAppExample
     PRIVATE
-    main.cpp
-    MainComponent.cpp
+    src/main.cpp
+    src/MainComponent.cpp
 )
 
 target_include_directories(OscillatorConsoleAppExample
     PRIVATE
-    .
+    include
 )
 
 # `target_compile_definitions` adds some preprocessor definitions to our target. In a Projucer
