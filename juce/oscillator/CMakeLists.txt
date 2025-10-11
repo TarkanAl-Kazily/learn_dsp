@@ -50,7 +50,14 @@ juce_generate_juce_header(OscillatorConsoleAppExample)
 
 target_sources(OscillatorConsoleAppExample
     PRIVATE
-    main.cpp)
+    main.cpp
+    MainComponent.cpp
+)
+
+target_include_directories(OscillatorConsoleAppExample
+    PRIVATE
+    .
+)
 
 # `target_compile_definitions` adds some preprocessor definitions to our target. In a Projucer
 # project, these might be passed in the 'Preprocessor Definitions' field. JUCE modules also make use
@@ -82,9 +89,17 @@ target_compile_definitions(OscillatorConsoleAppExample
 target_link_libraries(OscillatorConsoleAppExample
     PRIVATE
     # ConsoleAppData            # If you'd created a binary data target, you'd link to it here
-    juce::juce_core
     juce::juce_audio_basics
     juce::juce_audio_devices
+    juce::juce_audio_formats
+    juce::juce_audio_processors
+    juce::juce_audio_utils
+    juce::juce_core
+    juce::juce_data_structures
+    juce::juce_events
+    juce::juce_graphics
+    juce::juce_gui_basics
+    juce::juce_gui_extra
     PUBLIC
     juce::juce_recommended_config_flags
     juce::juce_recommended_lto_flags
