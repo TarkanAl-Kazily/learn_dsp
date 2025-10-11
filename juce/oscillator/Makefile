@@ -5,6 +5,8 @@ APP_NAME := OscillatorConsoleAppExample
 
 CLANG_TIDY_PARAMETERS_FILE := clang_tidy_params
 
+CLANG_FORMAT_FILE := ../.clang-format
+
 .PHONY: all clean cmake ninja compile_commands tidy
 
 all: ninja compile_commands
@@ -28,3 +30,4 @@ clean:
 
 tidy: compile_commands
 	run-clang-tidy -p ${BUILD_DIR} -fix *.cpp *.h
+	clang-format -style=file *.cpp *.h -i
