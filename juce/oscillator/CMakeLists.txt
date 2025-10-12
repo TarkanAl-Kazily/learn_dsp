@@ -27,6 +27,9 @@ project(oscillator_console_example VERSION 0.0.1)
 # or
 add_subdirectory($ENV{HOME}/git/JUCE ./JUCE)                    # If you've put JUCE in a subdirectory called JUCE
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
 # `juce_add_console_app` adds an executable target with the name passed as the first argument
 # (ConsoleAppExample here). This target is a normal CMake target, but has a lot of extra properties
 # set up by default. This function accepts many optional arguments. Check the readme at
