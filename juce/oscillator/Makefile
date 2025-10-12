@@ -3,12 +3,8 @@ BUILD_DIR := build
 
 APP_NAME := OscillatorConsoleAppExample
 
-CLANG_FORMAT_FILE := ../.clang-format
-
 SOURCE_FILES = $(shell find src -type f -name "*.c*")
 HEADER_FILES = $(shell find include -type f -name "*.h*")
-
-CLANG_TIDY_CHECKS := bugprone-*,boost-*,portability-*,performance-*,modernize-*,google-*,cppcoreguidelines-*,clang-analyzer-*,-cppcoreguidelines-avoid-magic-numbers,-bugprone-easily-swappable-parameters
 
 .PHONY: all clean ninja tidy
 
@@ -31,6 +27,11 @@ clean:
 	rm -rf ${BUILD_DIR}
 	rm compile_commands.json
 
+# Static analysis and lint command
+
+CLANG_TIDY_OPTIONS := --verify-config --quiet -fix
+CLANG_FORMAT_OPTIONS := -style=file -i
+
 tidy: cmake
-	run-clang-tidy -checks=${CLANG_TIDY_CHECKS} -p ${BUILD_DIR} -fix ${SOURCE_FILES} ${HEADER_FILES}
+	clang-tidy ${CLANG_TIDY_OPTIONS} -p ${BUILD_DIR} ${SOURCE_FILES} ${HEADER_FILES}
 	clang-format -style=file -i ${SOURCE_FILES} ${HEADER_FILES}
