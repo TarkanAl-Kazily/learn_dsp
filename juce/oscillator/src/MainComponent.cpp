@@ -45,6 +45,7 @@ void MainComponent::prepareToPlay(int samplesPerBlockExpected, double sampleRate
 
     // For more details, see the help for AudioProcessor::prepareToPlay()
     saw.reset(static_cast<int>(sampleRate), 440.0f);
+    square.reset(static_cast<int>(sampleRate), 440.0f);
 }
 
 void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill) {
@@ -56,7 +57,7 @@ void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& buffer
     auto buf = bufferToFill.buffer;
     for (int chan = 0; chan < buf->getNumChannels(); chan++) {
         auto ptr = buf->getWritePointer(chan);
-        saw.processAudio(ptr, static_cast<size_t>(buf->getNumSamples()));
+        square.processAudio(ptr, static_cast<size_t>(buf->getNumSamples()));
     }
 }
 

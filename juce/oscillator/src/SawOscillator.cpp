@@ -11,7 +11,7 @@ void SawOscillator::reset(int sample_rate, float frequency) {
     _phase = 0.0f;
 
     // Slope of ramp is growth per cycle (2.0)
-    _ramp_slope = 1.0f;
+    _ramp_slope = 2.0f;
 
     // Cycles per Sample change is cycles per sec (frequency) / samples per sec (sample_rate)
     _delta_phase = _frequency / static_cast<float>(_sample_rate);

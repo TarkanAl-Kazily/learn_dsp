@@ -53,6 +53,7 @@ target_sources(OscillatorConsoleAppExample
     main.cpp
     src/MainComponent.cpp
     src/SawOscillator.cpp
+    src/SquareOscillator.cpp
 )
 
 target_include_directories(OscillatorConsoleAppExample

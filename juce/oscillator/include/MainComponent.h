@@ -2,6 +2,7 @@
 
 #include <JuceHeader.h>
 #include <SawOscillator.h>
+#include <SquareOscillator.h>
 
 //==============================================================================
 /*
@@ -31,6 +32,7 @@ class MainComponent : public juce::AudioAppComponent {
     Label levelLabel;
 
     SawOscillator saw;
+    SquareOscillator square;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainComponent)
 };
