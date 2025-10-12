@@ -50,7 +50,7 @@ juce_generate_juce_header(OscillatorConsoleAppExample)
 
 target_sources(OscillatorConsoleAppExample
     PRIVATE
-    src/main.cpp
+    main.cpp
     src/MainComponent.cpp
 )
 
