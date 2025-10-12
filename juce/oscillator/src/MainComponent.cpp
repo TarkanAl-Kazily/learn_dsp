@@ -19,7 +19,7 @@ MainComponent::MainComponent() : levelSlider(), levelLabel() {
         setAudioChannels(2, 2);
     }
 
-    levelSlider.setRange(0.0, 0.25);
+    levelSlider.setRange(0.0, 1.0);
     levelSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 100, 20);
     levelLabel.setText("Noise Level", juce::dontSendNotification);
 
@@ -50,14 +50,22 @@ void MainComponent::prepareToPlay(int samplesPerBlockExpected, double sampleRate
 
 void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill) {
     // Your audio-processing code goes here!
-    // auto level = 2.0f * static_cast<float>(levelSlider.getValue()) / static_cast<float>(RAND_MAX);
+    auto level = static_cast<float>(levelSlider.getValue());
 
     // For more details, see the help for AudioProcessor::getNextAudioBlock()
 
     auto buf = bufferToFill.buffer;
+    std::vector<float> square_buf(static_cast<size_t>(buf->getNumSamples()));
+    std::vector<float> saw_buf(static_cast<size_t>(buf->getNumSamples()));
     for (int chan = 0; chan < buf->getNumChannels(); chan++) {
         auto ptr = buf->getWritePointer(chan);
-        square.processAudio(ptr, static_cast<size_t>(buf->getNumSamples()));
+        square.processAudio(square_buf.data(), static_cast<size_t>(buf->getNumSamples()));
+        saw.processAudio(saw_buf.data(), static_cast<size_t>(buf->getNumSamples()));
+
+        for (size_t i = 0; i < static_cast<size_t>(buf->getNumSamples()); i++) {
+            *ptr = (square_buf[i] * level) + (saw_buf[i] * (1.0f - level));
+            ptr++;
+        }
     }
 }
 
