@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include <SawOscillator.h>
 
 //==============================================================================
 /*
@@ -28,6 +29,8 @@ class MainComponent : public juce::AudioAppComponent {
 
     Slider levelSlider;
     Label levelLabel;
+
+    SawOscillator saw;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainComponent)
 };

@@ -44,21 +44,19 @@ void MainComponent::prepareToPlay(int samplesPerBlockExpected, double sampleRate
     // thread.
 
     // For more details, see the help for AudioProcessor::prepareToPlay()
+    saw.reset(static_cast<int>(sampleRate), 440.0f);
 }
 
 void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill) {
     // Your audio-processing code goes here!
-    auto level = 2.0f * static_cast<float>(levelSlider.getValue()) / static_cast<float>(RAND_MAX);
+    // auto level = 2.0f * static_cast<float>(levelSlider.getValue()) / static_cast<float>(RAND_MAX);
 
     // For more details, see the help for AudioProcessor::getNextAudioBlock()
 
     auto buf = bufferToFill.buffer;
     for (int chan = 0; chan < buf->getNumChannels(); chan++) {
         auto ptr = buf->getWritePointer(chan);
-        for (int i = 0; i < buf->getNumSamples(); i++) {
-            *ptr = (level * static_cast<float>(rand())) - 1.0f;
-            ptr++;
-        }
+        saw.processAudio(ptr, static_cast<size_t>(buf->getNumSamples()));
     }
 }
 

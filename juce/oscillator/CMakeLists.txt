@@ -52,6 +52,7 @@ target_sources(OscillatorConsoleAppExample
     PRIVATE
     main.cpp
     src/MainComponent.cpp
+    src/SawOscillator.cpp
 )
 
 target_include_directories(OscillatorConsoleAppExample
