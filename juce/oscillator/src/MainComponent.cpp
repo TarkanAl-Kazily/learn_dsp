@@ -101,15 +101,16 @@ void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& buffer
 
     // For more details, see the help for AudioProcessor::getNextAudioBlock()
 
+    std::vector<float> square_buf(static_cast<size_t>(bufferToFill.numSamples));
+    std::vector<float> saw_buf(static_cast<size_t>(bufferToFill.numSamples));
+
+    square.processAudio(square_buf.data(), static_cast<size_t>(bufferToFill.numSamples));
+    saw.processAudio(saw_buf.data(), static_cast<size_t>(bufferToFill.numSamples));
+
     auto buf = bufferToFill.buffer;
-    std::vector<float> square_buf(static_cast<size_t>(buf->getNumSamples()));
-    std::vector<float> saw_buf(static_cast<size_t>(buf->getNumSamples()));
     for (int chan = 0; chan < buf->getNumChannels(); chan++) {
         auto ptr = buf->getWritePointer(chan);
-        square.processAudio(square_buf.data(), static_cast<size_t>(buf->getNumSamples()));
-        saw.processAudio(saw_buf.data(), static_cast<size_t>(buf->getNumSamples()));
-
-        for (size_t i = 0; i < static_cast<size_t>(buf->getNumSamples()); i++) {
+        for (size_t i = 0; i < static_cast<size_t>(bufferToFill.numSamples); i++) {
             *ptr = (square_buf[i] * level) + (saw_buf[i] * (1.0f - level));
             ptr++;
         }
